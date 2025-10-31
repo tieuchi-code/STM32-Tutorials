@@ -1,4 +1,4 @@
-# Các hàm để tác động lên bit/thah ghi mà không làm ảnh hưởng các bit/thanh ghi khác  
+# Các hàm để tác động lên bit/thanh ghi mà không làm ảnh hưởng các bit/thanh ghi khác  
 
 ## Set/reset bit 
 
@@ -21,4 +21,20 @@ VD: set bit 24,25 về 0b01
 ```C
 *moder &= ~(0b11 << 24);// reset bit 24,25 về 00 trước
 *moder |= (0b01 << 24)
+```
+## Access register  
+Truy cập vào thanh ghi để đọc/ghi  
+Có địa chỉ: 0x40020000  
+Base address: xem memory mapping/ datasheet/  
+Offset address: reference manual/ GPIO/ GPIO register/ GPIO pỏt mode register  
+Địa chỉ = base + offset  
+```C
+#include <stdint.h>
+unit_t* <ten_thanh_ghi> = 0x40020000
+
+write 1 -> set bit
+*<ten_thanh_ghi> |= (1 << n);
+
+write 0 -> clear bit 
+*<ten_thanh_ghi> &= ~(1 << n);
 ```
